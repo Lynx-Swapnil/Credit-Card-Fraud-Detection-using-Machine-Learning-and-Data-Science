@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <h1>🛡️ Fraud Detection System</h1>
+                        <p>Real-time credit card transaction analysis</p>
+                    </div>
+                    <div class="header-controls">
+                        <button class="btn btn--outline btn--sm" id="theme-toggle">🌙 Dark Mode</button>
+                        <button class="btn btn--outline btn--sm" id="history-toggle">📊 History</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Quick Test Scenarios -->
+                <section class="quick-scenarios">
+                    <h2>Quick Test Scenarios</h2>
+                    <div class="scenario-buttons">
+                        <button class="btn btn--secondary scenario-btn" data-scenario="suspicious_large">
+                            🚨 Suspicious Large Purchase
+                        </button>
+                        <button class="btn btn--secondary scenario-btn" data-scenario="normal_grocery">
+                            🛒 Normal Grocery Shopping
+                        </button>
+                        <button class="btn btn--secondary scenario-btn" data-scenario="travel_purchase">
+                            ✈️ International Travel
+                        </button>
+                        <button class="btn btn--secondary scenario-btn" data-scenario="atm_withdrawal">
+                            🏧 ATM Withdrawal
+                        </button>
+                    </div>
+                </section>
+
+                <div class="main-grid">
+                    <!-- Input Form -->
+                    <section class="input-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Transaction Details</h2>
+                                <p>Enter transaction information for fraud analysis</p>
+                            </div>
+                            <div class="card__body">
+                                <form id="fraud-detection-form">
+                                    <!-- Transaction Details -->
+                                    <div class="form-section">
+                                        <h3>Transaction Information</h3>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="amount">
+                                                    Transaction Amount ($)
+                                                    <span class="tooltip" title="Enter the transaction amount in USD">ℹ️</span>
+                                                </label>
+                                                <input type="number" id="amount" class="form-control" min="0" max="100000" step="0.01" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="merchant">
+                                                    Merchant Category
+                                                    <span class="tooltip" title="Select the type of merchant">ℹ️</span>
+                                                </label>
+                                                <select id="merchant" class="form-control" required>
+                                                    <option value="">Select category...</option>
+                                                    <option value="Gas Station">Gas Station</option>
+                                                    <option value="Grocery Store">Grocery Store</option>
+                                                    <option value="Restaurant">Restaurant</option>
+                                                    <option value="Online Retail">Online Retail</option>
+                                                    <option value="ATM">ATM</option>
+                                                    <option value="Department Store">Department Store</option>
+                                                    <option value="Pharmacy">Pharmacy</option>
+                                                    <option value="Entertainment">Entertainment</option>
+                                                    <option value="Travel">Travel</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- ML Model Features (V1-V10) -->
+                                        <div class="form-section">
+                                            <h3>ML Model Features (V1-V10)</h3>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V1">V1</label>
+                                                    <input type="number" id="V1" class="form-control" step="any" value="0">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V2">V2</label>
+                                                    <input type="number" id="V2" class="form-control" step="any" value="0">
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V3">V3</label>
+                                                    <input type="number" id="V3" class="form-control" step="any" value="0">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V4">V4</label>
+                                                    <input type="number" id="V4" class="form-control" step="any" value="0">
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V5">V5</label>
+                                                    <input type="number" id="V5" class="form-control" step="any" value="0">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V6">V6</label>
+                                                    <input type="number" id="V6" class="form-control" step="any" value="0">
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V7">V7</label>
+                                                    <input type="number" id="V7" class="form-control" step="any" value="0">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V8">V8</label>
+                                                    <input type="number" id="V8" class="form-control" step="any" value="0">
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V9">V9</label>
+                                                    <input type="number" id="V9" class="form-control" step="any" value="0">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label" for="V10">V10</label>
+                                                    <input type="number" id="V10" class="form-control" step="any" value="0">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- ML Prediction Result -->
+                                        <div id="ml-prediction-result" style="display: none;" class="form-section">
+                                            <h3>ML Model Prediction</h3>
+                                            <div class="prediction-display">
+                                                <div id="ml-result-text"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="time">
+                                                    Transaction Time (Hour)
+                                                    <span class="tooltip" title="Hour of transaction (0-23)">ℹ️</span>
+                                                </label>
+                                                <input type="range" id="time" class="form-control range-input" min="0" max="23" value="12">
+                                                <div class="range-value" id="time-value">12:00</div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="days-since">
+                                                    Days Since Last Transaction
+                                                    <span class="tooltip" title="Number of days since previous transaction">ℹ️</span>
+                                                </label>
+                                                <input type="number" id="days-since" class="form-control" min="0" max="365" value="1">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Location & Context -->
+                                    <div class="form-section">
+                                        <h3>Location & Context</h3>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="location">
+                                                    Transaction Location
+                                                    <span class="tooltip" title="Domestic or international transaction">ℹ️</span>
+                                                </label>
+                                                <select id="location" class="form-control" required>
+                                                    <option value="Domestic">Domestic</option>
+                                                    <option value="International">International</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="distance">
+                                                    Distance from Home (km)
+                                                    <span class="tooltip" title="Distance of transaction from home address">ℹ️</span>
+                                                </label>
+                                                <input type="range" id="distance" class="form-control range-input" min="0" max="5000" value="10">
+                                                <div class="range-value" id="distance-value">10 km</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">
+                                                    Weekend Transaction
+                                                    <span class="tooltip" title="Is this a weekend transaction?">ℹ️</span>
+                                                </label>
+                                                <div class="toggle-switch">
+                                                    <input type="checkbox" id="weekend" class="toggle-input">
+                                                    <label for="weekend" class="toggle-label">
+                                                        <span class="toggle-text">Weekend</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Account History -->
+                                    <div class="form-section">
+                                        <h3>Account History</h3>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="account-age">
+                                                    Account Age (months)
+                                                    <span class="tooltip" title="Age of the account in months">ℹ️</span>
+                                                </label>
+                                                <input type="number" id="account-age" class="form-control" min="1" max="600" value="24">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="avg-spending">
+                                                    Average Monthly Spending ($)
+                                                    <span class="tooltip" title="Average monthly spending amount">ℹ️</span>
+                                                </label>
+                                                <input type="number" id="avg-spending" class="form-control" min="0" max="50000" value="2000">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="num-cards">
+                                                    Number of Cards
+                                                    <span class="tooltip" title="Number of credit cards on account">ℹ️</span>
+                                                </label>
+                                                <select id="num-cards" class="form-control">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5+">5+</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn--primary">🔍 Analyze Transaction</button>
+                                        <button type="button" id="predict-ml-btn" class="btn btn--secondary">🤖 Predict Fraud (ML)</button>
+                                        <button type="button" id="clear-form" class="btn btn--outline">Clear Form</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section class="results-section">
+                        <div class="card" id="results-card" style="display: none;">
+                            <div class="card__header">
+                                <h2>Analysis Results</h2>
+                            </div>
+                            <div class="card__body">
+                                <div class="risk-overview">
+                                    <div class="risk-badge" id="risk-badge">
+                                        <div class="risk-level" id="risk-level">Analyzing...</div>
+                                        <div class="risk-score" id="risk-score">0</div>
+                                    </div>
+                                    <div class="risk-details">
+                                        <div class="confidence-meter">
+                                            <label>Confidence Level</label>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" id="confidence-fill"></div>
+                                                <span class="progress-text" id="confidence-text">0%</span>
+                                            </div>
+                                        </div>
+                                        <div class="recommendation" id="recommendation">
+                                            <strong>Recommendation:</strong> <span id="recommendation-text">Processing...</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="risk-factors">
+                                    <h3>Risk Factors Detected</h3>
+                                    <div id="risk-factors-list" class="factors-list">
+                                        <!-- Dynamic risk factors will be inserted here -->
+                                    </div>
+                                </div>
+
+                                <div class="result-actions">
+                                    <button class="btn btn--primary" id="save-result">💾 Save Result</button>
+                                    <button class="btn btn--outline" id="export-result">📄 Export Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Analytics Dashboard -->
+                <section class="analytics-section">
+                    <h2>Analytics Dashboard</h2>
+                    <div class="analytics-grid">
+                        <div class="card stats-card">
+                            <div class="card__body">
+                                <h3>Transaction Summary</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="total-transactions">0</div>
+                                        <div class="stat-label">Total Analyzed</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="fraud-detected">0</div>
+                                        <div class="stat-label">High Risk</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="fraud-rate">0%</div>
+                                        <div class="stat-label">Risk Rate</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <div class="card__body">
+                                <h3>Risk Distribution</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="risk-distribution-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <div class="card__body">
+                                <h3>Common Risk Factors</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="risk-factors-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transaction History -->
+                <section class="history-section" id="history-section" style="display: none;">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Transaction History</h2>
+                            <button class="btn btn--outline btn--sm" id="clear-history">Clear All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="history-table-container">
+                                <table class="history-table" id="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                            <th>Merchant</th>
+                                            <th>Risk Level</th>
+                                            <th>Score</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-tbody">
+                                        <!-- Dynamic history items will be inserted here -->
+                                    </tbody>
+                                </table>
+                                <div class="empty-state" id="empty-history">
+                                    <p>No transaction history available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
