@@ -28,7 +28,7 @@ NEW ML/
 └── Materials/              # Datasets and research papers
 ```
 
-## Setup Instructions
+## Setup Instructions (unzip Materials folder first)
 
 ### 1. Install Dependencies
 
